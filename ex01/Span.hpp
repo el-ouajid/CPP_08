@@ -16,6 +16,7 @@
 #include <iostream>
 #include <vector>
 #include <algorithm>
+#include <limits>
 
 class Span
 {
@@ -35,7 +36,7 @@ class Span
 		void addRange(It begin,It end)
 		{
 			size_t count = std::distance(begin, end);
-			if (numbers.size() + count >= max)
+			if (numbers.size() + count > max)
 				throw std::exception();
 			numbers.insert(numbers.end(), begin, end);
 		}

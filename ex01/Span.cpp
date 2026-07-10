@@ -43,7 +43,7 @@ std::vector<int>& Span::getNumbers()
 
 void Span::addNumber(int n)
 {
-	if (numbers.size() >= max)
+	if (numbers.size() > max)
 		throw std::exception();
 	else
 		numbers.push_back(n);
@@ -64,22 +64,17 @@ int Span::shortestSpan()
 	if (numbers.size() < 2)
 		throw std::exception();
 	std::vector<int> temp = numbers;
-	int res = 100;
-	
+	int res = std::numeric_limits<int>::max();
+
+	std::vector<int>::iterator it = temp.begin();
+	std::vector<int>::iterator next = it;
+	next++;
 	std::sort(temp.begin(), temp.end());
-	for (size_t i = 0; i < temp.size() - 2; i++)
+	for (; next != temp.end(); ++it, next++)
 	{
-		int diff = temp[i + 1] - temp[i];
+		int diff = *next - *it;
 		if (diff < res)
 			res = diff;
 	}
 	return (res);
 }
-
-// void Span::addRange(std::vector<int>::iterator begin,std::vector<int>::iterator end)
-// {
-// 	size_t count = std::distance(begin, end);
-// 	if (numbers.size() + count >= max)
-// 		throw std::exception();
-// 	numbers.insert(numbers.end(), begin, end);
-// }
