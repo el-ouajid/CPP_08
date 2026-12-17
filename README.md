@@ -1,5 +1,7 @@
 # C++ Module 08
 
+[C++ coursework index](https://github.com/el-ouajid/42-cursus#c98-coursework) · [Previous module (CPP_07)](https://github.com/el-ouajid/CPP_07) · [Next module (CPP_09)](https://github.com/el-ouajid/CPP_09)
+
 Three C++98 exercises from the 42 curriculum focused on the standard library's containers, iterators, and algorithms.
 
 | Exercise | Implementation | Demo |
